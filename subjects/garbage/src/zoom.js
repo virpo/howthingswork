@@ -48,7 +48,7 @@ window.ZOOM = {
         "A bar presses on top of the rim, so the bin cannot fall off when it is upside down.",
         "Bigger bins on four wheels are lifted with arms that grip their sides."
       ],
-      what: "The steel comb of the bin lifter: a row of flat teeth hooked under the thick rim of the upside-down green wheeled bin, the lifter's frame and pivots."
+      what: "The steel comb of the bin lifter: a row of flat teeth hooked under the thick rim of the upside-down black wheeled bin, the lifter's frame and pivots."
     },
     {
       id: "falling", name: "Falling rubbish",
@@ -59,7 +59,7 @@ window.ZOOM = {
         "Glass, paper and plastic often go in their own bins and their own trucks.",
         "If a bin is too heavy or stuck, the crew empties it by hand."
       ],
-      what: "Rubbish tumbling out of the tipped green bin into the steel hopper: plastic bags, bottles, packaging and paper falling, the scuffed steel floor of the hopper."
+      what: "Rubbish tumbling out of the tipped black bin into the steel hopper: plastic bags, bottles, packaging and paper falling, the scuffed steel floor of the hopper."
     },
     {
       id: "camera", name: "Reversing camera",

@@ -119,7 +119,7 @@ window.PARTS = [
       "Then it puts the bin gently back down on the pavement."
     ],
     numbers: [["a few seconds", "to empty one bin"]],
-    spot: "Find the green bin turned upside down."
+    spot: "Find the black bin turned upside down."
   },
   {
     id: "lights", name: "Lights and camera", note: "Flashing lights warn everyone, a camera looks behind.",
