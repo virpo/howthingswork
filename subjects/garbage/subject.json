@@ -1,0 +1,113 @@
+{
+  "title": "The Garbage Truck",
+  "kicker": "Inside a garbage truck",
+  "whole": "Whole garbage truck",
+  "hint": "Pick any part of the garbage truck to look closer.",
+  "alt": "Cut-away painting of a yellow rear-loader garbage truck emptying a bin at the kerb.",
+  "credit": {
+    "name": "Veronika Csiba",
+    "url": "https://www.linkedin.com/in/veronika-csiba/"
+  },
+  "describe": [
+    "a modern golden-yellow two-axle rear-loader garbage truck with charcoal-grey trim, emptying a green wheeled bin at the kerb of a paved street, two workers in orange high-visibility clothes",
+    "a modern two-axle European rear-loader refuse collection truck"
+  ],
+  "plate_w": 1672,
+  "open_sky": false,
+  "replaces": "garbage",
+  "how": {
+    "map": {
+      "lifter": "loading",
+      "hopper": "loading",
+      "packer": "loading",
+      "body": "loading",
+      "bins": "loading",
+      "crew": "loading",
+      "lights": "loading"
+    },
+    "thumb": {
+      "loading": "assets/garbage/book/loading.webp"
+    },
+    "part": {
+      "loading": "packer"
+    }
+  },
+  "spot": {
+    "polys": [
+      [
+        [
+          1356,
+          855
+        ],
+        [
+          1349,
+          853
+        ],
+        [
+          1353,
+          838
+        ],
+        [
+          1378,
+          789
+        ],
+        [
+          1454,
+          772
+        ],
+        [
+          1463,
+          772
+        ],
+        [
+          1469,
+          778
+        ],
+        [
+          1474,
+          798
+        ],
+        [
+          1472,
+          806
+        ],
+        [
+          1380,
+          854
+        ]
+      ]
+    ],
+    "plus": [
+      1423,
+      776
+    ],
+    "axis": [
+      [
+        1408.7,
+        826.1
+      ],
+      [
+        1462.9,
+        814.1
+      ]
+    ],
+    "plateAxis": [
+      [
+        660,
+        675
+      ],
+      [
+        1415,
+        662
+      ]
+    ]
+  },
+  "overlay": {
+    "rect": [
+      1296.0,
+      740.0,
+      228.0,
+      160.0
+    ]
+  }
+}
