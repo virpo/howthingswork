@@ -41,6 +41,7 @@ The same rules are ready to go upwards too, from the town to the country, the Ea
 | **The Jumbo Jet** | 52 parts, from the flight deck to the ovens in the galley; three levels of deep zoom | fly it from the cockpit, spool up an engine, run the belt loader and the scissor lift, heat the oven |
 | **The City Tram** | 23 parts, the pantograph down to its carbon strip | where its power comes from, how the points steer it |
 | **The Weather** | 12 parts: how a cloud is born, why it rains, how hot lightning is, why snowflakes have six arms | grow raindrops in a cloud; count from the flash to the thunder |
+| **The Garbage Truck**, by [Veronika Csiba](https://www.linkedin.com/in/veronika-csiba/) | 13 parts and 8 deeper ones, from the bin lifter's comb to the reversing camera; the first machine built by someone else | press the panel's buttons to tip the bin and run the packer, with an emergency stop |
 | **The Human Body → Skin → The Cell** | a person at the bus stop, down through her skin to the parts inside one cell | |
 
 Everything grey on the map (the excavator, the tower crane, the church bell, the fire engine…) is waiting for
