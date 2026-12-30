@@ -1,0 +1,155 @@
+{
+  "title": "The Tower Crane",
+  "kicker": "Inside a tower crane",
+  "whole": "Whole tower crane",
+  "hint": "Pick any part of the tower crane to look closer.",
+  "alt": "Watercolour cutaway of a golden hammerhead tower crane.",
+  "credit": {
+    "name": "@virpo",
+    "url": "https://virpo.io"
+  },
+  "describe": [
+    "a golden hammerhead tower crane",
+    "a golden hammerhead tower crane"
+  ],
+  "plate_w": 1672,
+  "open_sky": true,
+  "replaces": "crane",
+  "how": {
+    "map": {
+      "trolley": "lift-with-a-crane",
+      "jib": "lift-with-a-crane",
+      "hook": "lift-with-a-crane",
+      "counterweights": "lift-with-a-crane",
+      "winch": "lift-with-a-crane",
+      "cab": "lift-with-a-crane",
+      "mast": "lift-with-a-crane",
+      "load": "lift-with-a-crane",
+      "hook.rope": "lift-with-a-crane"
+    },
+    "part": {
+      "lift-with-a-crane": "trolley"
+    },
+    "thumb": {
+      "lift-with-a-crane": "assets/tower-crane/detail/trolley.webp"
+    }
+  },
+  "spot": {
+    "polys": [
+      [
+        [
+          1260,
+          400
+        ],
+        [
+          1319,
+          369
+        ],
+        [
+          1341,
+          366
+        ],
+        [
+          1395,
+          399
+        ],
+        [
+          1573,
+          453
+        ],
+        [
+          1577,
+          465
+        ],
+        [
+          1441,
+          439
+        ],
+        [
+          1403,
+          430
+        ],
+        [
+          1402,
+          468
+        ],
+        [
+          1415,
+          506
+        ],
+        [
+          1398,
+          519
+        ],
+        [
+          1378,
+          508
+        ],
+        [
+          1394,
+          466
+        ],
+        [
+          1392,
+          427
+        ],
+        [
+          1350,
+          417
+        ],
+        [
+          1350,
+          600
+        ],
+        [
+          1321,
+          600
+        ],
+        [
+          1320,
+          425
+        ],
+        [
+          1300,
+          419
+        ],
+        [
+          1260,
+          416
+        ]
+      ]
+    ],
+    "plus": [
+      1350,
+      379
+    ],
+    "axis": [
+      [
+        1336,
+        380
+      ],
+      [
+        1555,
+        454
+      ]
+    ],
+    "plateAxis": [
+      [
+        563.5,
+        144.3
+      ],
+      [
+        1449.93,
+        262.68
+      ]
+    ]
+  },
+  "overlay": {
+    "rect": [
+      1252,
+      366,
+      325,
+      244
+    ]
+  }
+}

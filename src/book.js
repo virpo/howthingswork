@@ -180,14 +180,121 @@
       return g;
     };
     const setControl = v => { const i = document.querySelector("#bk-input"); if (i) { i.value = Math.round(v * 100); i.dispatchEvent(new Event("input")); } };
-    const status = text => { document.querySelector("#bk-status").textContent = text; };
+    const status = text => {
+      const readout = $("#bk-status");
+      if (readout.textContent !== text) readout.textContent = text;
+    };
     const sig = {};                       // live values a mechanism reports, read by the video renderer
-    return { sig, fig, base, under, over, svg, art: artG, ink, canvas, g, resize, place, sprite, arrow, callout, spot, setControl, status, w: art.w, h: art.h, Flow, dab };
+    return { sig, fig, base, under, over, svg, art: artG, ink, canvas, g, resize, place, sprite, arrow, callout, spot, setControl, status, w: art.w, h: art.h, Flow, dab, reduceMotion };
   }
 
   // ---------- the book ----------
   const overlay = $("#book"), spread = $("#bk-spread"), fig = $("#bk-fig");
   let open = null, raf = 0, last = 0, lastFocus = null;
+
+  function buildPanel(m, panel, controls) {
+    const resets = [];
+    const releases = [];
+    const send = values => {
+      if (open?.m !== m || !panel.isConnected) return;
+      clearStep();
+      usedControl();
+      open.api.control(values);
+    };
+    for (const c of controls) {
+      if (c.kind === "range") {
+        const row = document.createElement("label");
+        row.className = "bk-work-range";
+        const title = document.createElement("b");
+        title.textContent = c.label;
+        const input = Object.assign(document.createElement("input"), {
+          type: "range", min: 0, max: 100, value: c.value
+        });
+        input.dataset.control = c.id;
+        const ends = document.createElement("small");
+        const limits = [c.min, c.max].map(text => Object.assign(document.createElement("span"), { textContent: text }));
+        ends.append(...limits);
+        input.addEventListener("input", () => send({ [c.id]: input.valueAsNumber / 100 }));
+        resets.push(() => { input.value = c.value; });
+        row.append(title, input, ends);
+        panel.append(row);
+      } else if (c.kind === "stick") {
+        const group = document.createElement("div");
+        group.className = "bk-work-stick";
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", c.label);
+        const title = document.createElement("b");
+        title.textContent = c.label;
+        const pad = document.createElement("div");
+        pad.className = "bk-stick-pad";
+        pad.dataset.stick = c.id;
+        const knob = document.createElement("span");
+        pad.append(knob);
+        const draw = (x, y) => { knob.style.translate = `${x * 18}px ${y * 18}px`; };
+        let pointer = null;
+        const move = event => {
+          if (pointer !== event.pointerId) return;
+          const box = pad.getBoundingClientRect();
+          const x = (event.clientX - box.left - box.width / 2) / 22;
+          const y = (event.clientY - box.top - box.height / 2) / 22;
+          const length = Math.hypot(x, y);
+          const gain = length <= .12 ? 0 : Math.min(1, (length - .12) / .88) / length;
+          draw(x * gain, y * gain);
+          send({ [c.id]: [x * gain, y * gain] });
+        };
+        const stop = event => {
+          if (event && pointer !== event.pointerId) return;
+          if (pointer !== null && pad.hasPointerCapture(pointer)) pad.releasePointerCapture(pointer);
+          pointer = null;
+          draw(0, 0);
+          if (event) send({ [c.id]: [0, 0] });
+        };
+        pad.addEventListener("pointerdown", event => {
+          if (pointer !== null || event.button !== 0) return;
+          pointer = event.pointerId;
+          pad.setPointerCapture(pointer);
+          move(event);
+        });
+        pad.addEventListener("pointermove", move);
+        for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) pad.addEventListener(event, stop);
+        resets.push(() => stop());
+        releases.push(() => stop());
+        group.append(title, pad);
+        const directions = [[0, -1, "↑"], [-1, 0, "←"], [1, 0, "→"], [0, 1, "↓"]];
+        directions.forEach(([x, y, arrow], i) => {
+          const button = Object.assign(document.createElement("button"), { type: "button", className: `bk-stick-direction dir-${i}` });
+          button.title = c.directions[i];
+          button.textContent = arrow;
+          button.setAttribute("aria-label", c.directions[i]);
+          button.addEventListener("click", () => send({ [c.id]: [x, y], nudge: true }));
+          group.append(button);
+        });
+        const hint = document.createElement("small");
+        hint.textContent = c.hint;
+        group.append(hint);
+        panel.append(group);
+      } else {
+        const button = Object.assign(document.createElement("button"), { type: "button", className: "bk-pill", textContent: c.label });
+        button.dataset.control = c.id;
+        const set = on => {
+          button.textContent = on ? c.onLabel : c.label;
+          button.setAttribute("aria-pressed", String(on));
+        };
+        if (c.onLabel) {
+          set(false);
+          resets.push(() => set(false));
+        }
+        button.addEventListener("click", () => {
+          const on = !c.onLabel || button.getAttribute("aria-pressed") !== "true";
+          if (c.onLabel) set(on);
+          if (c.id === "reset") resets.forEach(reset => reset());
+          send({ [c.id]: on });
+        });
+        panel.append(button);
+      }
+    }
+    return () => releases.forEach(release => release());
+  }
 
   function buildText(m) {
     $("#bk-head-r").textContent = m.title;
@@ -213,7 +320,17 @@
     }));
     // the control: a painted lever or switch, backed by a native input for keyboard and screen readers
     const ctl = $("#bk-control");
+    const status = $("#bk-status");
     ctl.replaceChildren();
+    spread.classList.toggle("workshop", m.control?.kind === "panel");
+    if (m.control?.kind === "panel") {
+      $(".bk-figwrap").after(ctl, status);
+      const panel = document.createElement("div");
+      panel.className = "bk-work-controls";
+      ctl.append(panel);
+      return buildPanel(m, panel, m.control.items);
+    }
+    $("#bk-back").before(ctl, status);
     if (!m.control) return;
     const c = m.control;
     const lab = document.createElement("label");
@@ -298,7 +415,7 @@
     const st = open.stage;
     st.g.save(); st.g.setTransform(1, 0, 0, 1, 0, 0); st.g.clearRect(0, 0, st.canvas.width, st.canvas.height); st.g.restore();
     st.g.globalCompositeOperation = "multiply";
-    open.api.tick(reduceMotion ? dt * .25 : dt, t / 1000);
+    open.api.tick(reduceMotion && open.m.control?.kind !== "panel" ? dt * .25 : dt, t / 1000);
     window.__sig = st.sig;
     st.g.globalCompositeOperation = "source-over";
   }
@@ -327,7 +444,7 @@
     stopPlay();
     overlay.hidden = false;
     overlay.dataset.mech = id;
-    buildText(m);
+    const releaseInputs = buildText(m);
     $("#bk-status").textContent = "";
     const insetBox = $("#bk-inset");
     insetBox.hidden = !m.inset;
@@ -342,12 +459,15 @@
     stage.side = side;
     stage.resize();
     const api = m.setup(stage);
-    open = { id, m, stage, api };
+    open = { id, m, stage, api, releaseInputs };
     current = 0;
     for (const s of m.callouts || []) stage.callout(s[0], s[1], s[2], s[3], s[4], n => setStep(n, true));
     requestAnimationFrame(() => { overlay.classList.add("open"); stage.resize(); });
     pageTurn(fromSrc).then(() => {
-      if (open && open.id === id) { spread.classList.add("inked"); setTimeout(() => open && open.id === id && setStep(1), 500); }
+      if (open && open.id === id) {
+        spread.classList.add("inked");
+        if (m.control?.kind !== "panel") setTimeout(() => open && open.id === id && setStep(1), 500);
+      }
     });
     last = performance.now();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
@@ -361,6 +481,7 @@
     overlay.classList.remove("open", "turning");
     spread.classList.remove("inked");
     const was = open; open = null;
+    was.releaseInputs?.();
     cancelAnimationFrame(raf);
     setTimeout(() => { if (!open) { overlay.hidden = true; fig.replaceChildren(); } }, 450);
     if (was.api.dispose) was.api.dispose();
@@ -376,7 +497,7 @@
   document.addEventListener("keydown", e => {
     if (!open) return;
     if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); closeBook(); }
-    else if (e.key.startsWith("Arrow") && e.target.closest && e.target.closest("input, [role=slider], [role=button]")) return;   // arrows belong to the control
+    else if (e.key.startsWith("Arrow") && e.target.closest && e.target.closest("input, [role=slider], [role=button], .bk-stick-direction")) return;   // arrows belong to the control
     else if (e.key === "ArrowRight") { e.preventDefault(); e.stopImmediatePropagation(); setStep(current % open.m.steps.length + 1, true); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); e.stopImmediatePropagation(); setStep((current + open.m.steps.length - 2) % open.m.steps.length + 1, true); }
     else if (e.key === "Tab") {                               // keep focus inside the open book
@@ -387,7 +508,15 @@
     }
   }, true);
   addEventListener("resize", () => open && open.stage.resize());
-  document.addEventListener("visibilitychange", () => { last = performance.now(); });
+  const releaseControls = () => {
+    open?.releaseInputs?.();
+    open?.api.neutral?.();
+  };
+  addEventListener("blur", releaseControls);
+  document.addEventListener("visibilitychange", () => {
+    last = performance.now();
+    if (document.hidden) releaseControls();
+  });
 
   window.BOOK = { open: openBook, close: closeBook, has: id => !!MECH[id], get current() { return open && open.id; }, step: n => setStep(n, true), Flow };
 })();

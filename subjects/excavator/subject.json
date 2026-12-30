@@ -1,0 +1,135 @@
+{
+  "title": "The Excavator",
+  "kicker": "Inside a tracked digger",
+  "whole": "Whole excavator",
+  "hint": "Pick any part of the excavator to look closer.",
+  "alt": "Watercolour cutaway of a yellow tracked hydraulic excavator.",
+  "credit": {
+    "name": "@virpo",
+    "url": "https://virpo.io"
+  },
+  "describe": [
+    "a yellow tracked hydraulic excavator",
+    "a yellow tracked hydraulic excavator"
+  ],
+  "plate_w": 1672,
+  "open_sky": true,
+  "replaces": "excavator",
+  "how": {
+    "map": {
+      "cab": "dig-and-swing",
+      "boom": "dig-and-swing",
+      "stick": "dig-and-swing",
+      "bucket": "dig-and-swing",
+      "cylinder": "dig-and-swing",
+      "tracks": "dig-and-swing",
+      "turntable": "dig-and-swing",
+      "engine": "dig-and-swing",
+      "cylinder.rod": "dig-and-swing"
+    },
+    "part": {
+      "dig-and-swing": "cab"
+    },
+    "thumb": {
+      "dig-and-swing": "assets/excavator/detail/cab.webp"
+    }
+  },
+  "spot": {
+    "polys": [
+      [
+        [
+          1171,
+          628
+        ],
+        [
+          1185,
+          593
+        ],
+        [
+          1226,
+          552
+        ],
+        [
+          1281,
+          573
+        ],
+        [
+          1303,
+          606
+        ],
+        [
+          1354,
+          608
+        ],
+        [
+          1370,
+          627
+        ],
+        [
+          1365,
+          657
+        ],
+        [
+          1337,
+          662
+        ],
+        [
+          1272,
+          644
+        ],
+        [
+          1282,
+          626
+        ],
+        [
+          1252,
+          589
+        ],
+        [
+          1224,
+          570
+        ],
+        [
+          1202,
+          610
+        ],
+        [
+          1198,
+          631
+        ]
+      ]
+    ],
+    "plus": [
+      1288,
+      574
+    ],
+    "axis": [
+      [
+        1181,
+        625
+      ],
+      [
+        1350,
+        631
+      ]
+    ],
+    "plateAxis": [
+      [
+        269.11,
+        683.51
+      ],
+      [
+        1366.4,
+        473.5
+      ]
+    ]
+  },
+  "overlay": {
+    "rect": [
+      1165,
+      551,
+      209,
+      113
+    ]
+  }
+}

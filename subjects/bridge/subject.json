@@ -1,0 +1,115 @@
+{
+  "title": "The Cable-Stayed Bridge",
+  "kicker": "Inside a river crossing",
+  "whole": "Whole cable-stayed bridge",
+  "hint": "Pick any part of the cable-stayed bridge to look closer.",
+  "alt": "Watercolour cutaway of a concrete river bridge with a central tower, cable stays and a road deck.",
+  "credit": {
+    "name": "@virpo",
+    "url": "https://virpo.io"
+  },
+  "describe": [
+    "a concrete river bridge with a central tower, cable stays and a road deck",
+    "a concrete river bridge with a central tower, cable stays and a road deck"
+  ],
+  "plate_w": 1672,
+  "open_sky": true,
+  "replaces": "bridge",
+  "how": {
+    "map": {
+      "stays": "build-a-bridge",
+      "tower": "build-a-bridge",
+      "deck": "build-a-bridge",
+      "box-girder": "build-a-bridge",
+      "anchors": "build-a-bridge",
+      "bank": "build-a-bridge",
+      "foundation": "build-a-bridge",
+      "top": "build-a-bridge",
+      "foundation.piles": "build-a-bridge"
+    },
+    "part": {
+      "build-a-bridge": "stays"
+    },
+    "thumb": {
+      "build-a-bridge": "assets/bridge/detail/stays.webp"
+    }
+  },
+  "spot": {
+    "polys": [
+      [
+        [
+          982,
+          93
+        ],
+        [
+          1027,
+          93
+        ],
+        [
+          1036,
+          118
+        ],
+        [
+          1015,
+          133
+        ],
+        [
+          1029,
+          271
+        ],
+        [
+          1037,
+          323
+        ],
+        [
+          975,
+          332
+        ],
+        [
+          980,
+          279
+        ],
+        [
+          993,
+          124
+        ],
+        [
+          976,
+          112
+        ]
+      ]
+    ],
+    "plus": [
+      1019,
+      105
+    ],
+    "axis": [
+      [
+        1007,
+        112
+      ],
+      [
+        1007,
+        319
+      ]
+    ],
+    "plateAxis": [
+      [
+        838.43,
+        188.08
+      ],
+      [
+        838.43,
+        750.81
+      ]
+    ]
+  },
+  "overlay": {
+    "rect": [
+      681,
+      90,
+      698,
+      242
+    ]
+  }
+}
