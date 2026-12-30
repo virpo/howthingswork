@@ -1,0 +1,58 @@
+{
+  "title": "The Excavator",
+  "kicker": "Inside a excavator",
+  "whole": "Whole excavator",
+  "hint": "Pick any part of the excavator to look closer.",
+  "alt": "Cut-away painting of a excavator.",
+  "credit": {
+    "name": "@your-handle",
+    "url": "https://x.com/your-handle"
+  },
+  "describe": [
+    "a excavator (describe colour, model and where it stands, as in the plate)",
+    "a excavator"
+  ],
+  "plate_w": 1672,
+  "open_sky": false,
+  "replaces": "excavator",
+  "how": {
+    "map": {},
+    "thumb": {},
+    "part": {}
+  },
+  "spot": {
+    "polys": [],
+    "plus": [
+      0,
+      0
+    ],
+    "axis": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "plateAxis": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "overlay": {
+    "rect": [
+      0,
+      0,
+      1,
+      1
+    ]
+  }
+}

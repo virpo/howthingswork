@@ -1,0 +1,58 @@
+{
+  "title": "The Fire Engine",
+  "kicker": "Inside a fire engine",
+  "whole": "Whole fire engine",
+  "hint": "Pick any part of the fire engine to look closer.",
+  "alt": "Cut-away painting of a fire engine.",
+  "credit": {
+    "name": "@your-handle",
+    "url": "https://x.com/your-handle"
+  },
+  "describe": [
+    "a fire engine (describe colour, model and where it stands, as in the plate)",
+    "a fire engine"
+  ],
+  "plate_w": 1672,
+  "open_sky": false,
+  "replaces": "fire",
+  "how": {
+    "map": {},
+    "thumb": {},
+    "part": {}
+  },
+  "spot": {
+    "polys": [],
+    "plus": [
+      0,
+      0
+    ],
+    "axis": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "plateAxis": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "overlay": {
+    "rect": [
+      0,
+      0,
+      1,
+      1
+    ]
+  }
+}

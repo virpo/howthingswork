@@ -1,0 +1,58 @@
+{
+  "title": "The Cable-Stayed Bridge",
+  "kicker": "Inside a cable-stayed bridge",
+  "whole": "Whole cable-stayed bridge",
+  "hint": "Pick any part of the cable-stayed bridge to look closer.",
+  "alt": "Cut-away painting of a cable-stayed bridge.",
+  "credit": {
+    "name": "@your-handle",
+    "url": "https://x.com/your-handle"
+  },
+  "describe": [
+    "a cable-stayed bridge (describe colour, model and where it stands, as in the plate)",
+    "a cable-stayed bridge"
+  ],
+  "plate_w": 1672,
+  "open_sky": false,
+  "replaces": "bridge",
+  "how": {
+    "map": {},
+    "thumb": {},
+    "part": {}
+  },
+  "spot": {
+    "polys": [],
+    "plus": [
+      0,
+      0
+    ],
+    "axis": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "plateAxis": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "overlay": {
+    "rect": [
+      0,
+      0,
+      1,
+      1
+    ]
+  }
+}

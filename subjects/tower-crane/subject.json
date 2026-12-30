@@ -1,0 +1,58 @@
+{
+  "title": "The Tower Crane",
+  "kicker": "Inside a tower crane",
+  "whole": "Whole tower crane",
+  "hint": "Pick any part of the tower crane to look closer.",
+  "alt": "Cut-away painting of a tower crane.",
+  "credit": {
+    "name": "@your-handle",
+    "url": "https://x.com/your-handle"
+  },
+  "describe": [
+    "a tower crane (describe colour, model and where it stands, as in the plate)",
+    "a tower crane"
+  ],
+  "plate_w": 1672,
+  "open_sky": false,
+  "replaces": "crane",
+  "how": {
+    "map": {},
+    "thumb": {},
+    "part": {}
+  },
+  "spot": {
+    "polys": [],
+    "plus": [
+      0,
+      0
+    ],
+    "axis": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "plateAxis": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "overlay": {
+    "rect": [
+      0,
+      0,
+      1,
+      1
+    ]
+  }
+}
