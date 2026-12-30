@@ -103,6 +103,9 @@ Choose one or two pages that let a child **do** something: dig, lift, ring, stee
   makes it move: parts cut from the painting, or exact shapes drawn over it, so the mechanics are right.
 - `mechanisms.js`: the pages, registered in `window.MECHANISMS` with the helpers in `window.MECH_KIT`.
   `subjects/tram/mechanisms.js` is the example, and `src/book.js` documents the stage it gets.
+- For a page with several controls, use `control: { kind: "panel", items: [...] }`. This also adds **Try it**
+  to the subject's whole-plate view. Use `subjects/excavator/mechanisms.js` for two spring-return sticks and
+  `subjects/fire-engine/mechanisms.js` for sliders and switches. Give each control its own ID.
 - `build_book.py` (optional): prepares the cut-out layers into `assets/<id>/book/`.
 - `how` in `subject.json`: which parts open which page, the page thumbnails, and which part each page belongs to.
 
@@ -111,6 +114,7 @@ Choose one or two pages that let a child **do** something: dig, lift, ring, stee
 ```
 python3 build.py && python3 -m http.server -d dist 8765 &
 node tools/smoke.mjs                         # every machine, every part, every page; must print no errors
+node tools/workshops.mjs                      # play through all five workshop goals in Chrome
 node tools/screenshots.mjs excavator         # writes subjects/excavator/screenshots/
 ```
 

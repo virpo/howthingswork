@@ -698,6 +698,7 @@
   // ======================================================================= entering and leaving subjects
   const part = id => (S.nodes[id].level === 2 ? id : S.nodes[id].parent);
   const siblings = id => (S.nodes[id].level === 2 ? S.ORDER : S.nodes[S.nodes[id].parent].children);
+  const playable = () => Object.keys(S?.how?.part || {}).find(id => window.MECHANISMS[id]?.control?.kind === "panel");
 
   function setSpace(id, { arrive = true } = {}) {
     if (S) S.root.classList.remove("active");
@@ -710,6 +711,7 @@
     $("#mh-title").textContent = S ? S.title : "howthings.work";
     $("#mh-sub").textContent = S ? (S.credit ? `by ${S.credit.name} · ` : "") + S.hint : "Pick something in colour.";
     $("#hint").textContent = S ? (matchMedia("(hover: none)").matches ? "Tap" : "Click") + " any part to look closer" : "";
+    $("#play-machine").hidden = !playable();
     $("#index").replaceChildren(...(S ? S.ORDER.map(id => crumbButton(S.nodes[id].name, () => focus(id, { fromKey: true })))
       : SIDS.map(sid => crumbButton(SUBJ[sid].title, () => enter(sid)))));
     setCompact();
@@ -1085,7 +1087,15 @@
 
   $("#close").addEventListener("click", () => unfocus());
   $("#how").addEventListener("click", openHow);
-  addEventListener("bookclosed", () => { if (current) try { history.replaceState(null, "", `#${S.id}_${current}`); } catch (e) {} });
+  $("#play-machine").addEventListener("click", () => {
+    const mech = playable();
+    if (!mech || current) return;
+    track("book_opened", { machine: S.id, page: mech, from: "plate" });
+    window.BOOK.open(mech);
+  });
+  addEventListener("bookclosed", () => {
+    if (S) try { history.replaceState(null, "", current ? `#${S.id}_${current}` : `#${S.id}`); } catch (e) {}
+  });
   $("#prev").addEventListener("click", () => step(-1));
   $("#next").addEventListener("click", () => step(1));
   $("#tour").addEventListener("click", () => { if (S) { track("tour_started", { machine: S.id }); focus(S.ORDER[0], { fromKey: true }); } });

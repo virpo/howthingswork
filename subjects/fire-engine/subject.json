@@ -1,58 +1,135 @@
 {
   "title": "The Fire Engine",
-  "kicker": "Inside a fire engine",
+  "kicker": "Inside a pumper truck",
   "whole": "Whole fire engine",
   "hint": "Pick any part of the fire engine to look closer.",
-  "alt": "Cut-away painting of a fire engine.",
+  "alt": "Watercolour cutaway of a scarlet pumper fire engine with two axles.",
   "credit": {
-    "name": "@your-handle",
-    "url": "https://x.com/your-handle"
+    "name": "@virpo",
+    "url": "https://virpo.io"
   },
   "describe": [
-    "a fire engine (describe colour, model and where it stands, as in the plate)",
-    "a fire engine"
+    "a scarlet pumper fire engine with two axles",
+    "a scarlet pumper fire engine with two axles"
   ],
   "plate_w": 1672,
-  "open_sky": false,
+  "open_sky": true,
   "replaces": "fire",
   "how": {
-    "map": {},
-    "thumb": {},
-    "part": {}
+    "map": {
+      "pump": "pump-and-spray",
+      "tank": "pump-and-spray",
+      "intake": "pump-and-spray",
+      "valve": "pump-and-spray",
+      "hose": "pump-and-spray",
+      "hose-bed": "pump-and-spray",
+      "cab": "pump-and-spray",
+      "tyres": "pump-and-spray",
+      "pump.impeller-eye": "pump-and-spray"
+    },
+    "part": {
+      "pump-and-spray": "pump"
+    },
+    "thumb": {
+      "pump-and-spray": "assets/fire-engine/detail/pump.webp"
+    }
   },
   "spot": {
-    "polys": [],
+    "polys": [
+      [
+        [
+          327,
+          803
+        ],
+        [
+          343,
+          789
+        ],
+        [
+          366,
+          784
+        ],
+        [
+          395,
+          795
+        ],
+        [
+          406,
+          804
+        ],
+        [
+          427,
+          801
+        ],
+        [
+          442,
+          815
+        ],
+        [
+          448,
+          830
+        ],
+        [
+          447,
+          855
+        ],
+        [
+          431,
+          871
+        ],
+        [
+          409,
+          873
+        ],
+        [
+          393,
+          860
+        ],
+        [
+          372,
+          854
+        ],
+        [
+          350,
+          845
+        ],
+        [
+          335,
+          837
+        ]
+      ]
+    ],
     "plus": [
-      0,
-      0
+      408,
+      804
     ],
     "axis": [
       [
-        0,
-        0
+        348,
+        808
       ],
       [
-        1,
-        0
+        437,
+        847
       ]
     ],
     "plateAxis": [
       [
-        0,
-        0
+        253.7,
+        388.36
       ],
       [
-        1,
-        0
+        1413.44,
+        516.47
       ]
     ]
   },
   "overlay": {
     "rect": [
-      0,
-      0,
-      1,
-      1
+      324,
+      782,
+      128,
+      90
     ]
   }
 }

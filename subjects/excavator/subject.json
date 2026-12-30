@@ -1,58 +1,135 @@
 {
   "title": "The Excavator",
-  "kicker": "Inside a excavator",
+  "kicker": "Inside a tracked digger",
   "whole": "Whole excavator",
   "hint": "Pick any part of the excavator to look closer.",
-  "alt": "Cut-away painting of a excavator.",
+  "alt": "Watercolour cutaway of a yellow tracked hydraulic excavator.",
   "credit": {
-    "name": "@your-handle",
-    "url": "https://x.com/your-handle"
+    "name": "@virpo",
+    "url": "https://virpo.io"
   },
   "describe": [
-    "a excavator (describe colour, model and where it stands, as in the plate)",
-    "a excavator"
+    "a yellow tracked hydraulic excavator",
+    "a yellow tracked hydraulic excavator"
   ],
   "plate_w": 1672,
-  "open_sky": false,
+  "open_sky": true,
   "replaces": "excavator",
   "how": {
-    "map": {},
-    "thumb": {},
-    "part": {}
+    "map": {
+      "cab": "dig-and-swing",
+      "boom": "dig-and-swing",
+      "stick": "dig-and-swing",
+      "bucket": "dig-and-swing",
+      "cylinder": "dig-and-swing",
+      "tracks": "dig-and-swing",
+      "turntable": "dig-and-swing",
+      "engine": "dig-and-swing",
+      "cylinder.rod": "dig-and-swing"
+    },
+    "part": {
+      "dig-and-swing": "cab"
+    },
+    "thumb": {
+      "dig-and-swing": "assets/excavator/detail/cab.webp"
+    }
   },
   "spot": {
-    "polys": [],
+    "polys": [
+      [
+        [
+          1171,
+          628
+        ],
+        [
+          1185,
+          593
+        ],
+        [
+          1226,
+          552
+        ],
+        [
+          1281,
+          573
+        ],
+        [
+          1303,
+          606
+        ],
+        [
+          1354,
+          608
+        ],
+        [
+          1370,
+          627
+        ],
+        [
+          1365,
+          657
+        ],
+        [
+          1337,
+          662
+        ],
+        [
+          1272,
+          644
+        ],
+        [
+          1282,
+          626
+        ],
+        [
+          1252,
+          589
+        ],
+        [
+          1224,
+          570
+        ],
+        [
+          1202,
+          610
+        ],
+        [
+          1198,
+          631
+        ]
+      ]
+    ],
     "plus": [
-      0,
-      0
+      1288,
+      574
     ],
     "axis": [
       [
-        0,
-        0
+        1181,
+        625
       ],
       [
-        1,
-        0
+        1350,
+        631
       ]
     ],
     "plateAxis": [
       [
-        0,
-        0
+        269.11,
+        683.51
       ],
       [
-        1,
-        0
+        1366.4,
+        473.5
       ]
     ]
   },
   "overlay": {
     "rect": [
-      0,
-      0,
-      1,
-      1
+      1165,
+      551,
+      209,
+      113
     ]
   }
 }

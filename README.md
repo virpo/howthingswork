@@ -43,9 +43,14 @@ The same rules are ready to go upwards too, from the town to the country, the Ea
 | **The Weather** | 12 parts: how a cloud is born, why it rains, how hot lightning is, why snowflakes have six arms | grow raindrops in a cloud; count from the flash to the thunder |
 | **The Garbage Truck**, by [Veronika Csiba](https://www.linkedin.com/in/veronika-csiba/) | 13 parts and 8 deeper ones, from the bin lifter's comb to the reversing camera; the first machine built by someone else | press the panel's buttons to tip the bin and run the packer, with an emergency stop |
 | **The Human Body → Skin → The Cell** | a person at the bus stop, down through her skin to the parts inside one cell | |
+| **The Excavator** | hydraulic cylinder, joints, tracks and five more parts | scoop, swing and dump with two joysticks |
+| **The Helicopter** | rotor, gearbox, skids and five more parts | lift off, steer and land on the meadow pad |
+| **The Cable-Stayed Bridge** | cables, tower, deck and deep foundations | build the deck in pairs and follow the test truck's weight |
+| **The Fire Engine** | tank, impeller, discharge valve and five more parts | start the pump, open the valve and cool a wood fire |
+| **The Tower Crane** | trolley, winch, lattice mast and five more parts | hook a beam, lift it and set it down in a cradle |
 
-Everything grey on the map (the excavator, the tower crane, the church bell, the fire engine…) is waiting for
-someone to build it.
+Open a machine in colour and tap **Try it** to go straight to its controls. The church bell and other grey
+drawings are waiting for someone to build them.
 
 **How it's made:**
 - **Pictures:** ink and watercolour on ivory paper, like the cut-away books of the 1980s and 90s. No text inside a

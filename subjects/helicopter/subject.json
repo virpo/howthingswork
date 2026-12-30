@@ -1,58 +1,159 @@
 {
   "title": "The Helicopter",
-  "kicker": "Inside a helicopter",
+  "kicker": "Inside a utility helicopter",
   "whole": "Whole helicopter",
   "hint": "Pick any part of the helicopter to look closer.",
-  "alt": "Cut-away painting of a helicopter.",
+  "alt": "Watercolour cutaway of a teal single-rotor utility helicopter.",
   "credit": {
-    "name": "@your-handle",
-    "url": "https://x.com/your-handle"
+    "name": "@virpo",
+    "url": "https://virpo.io"
   },
   "describe": [
-    "a helicopter (describe colour, model and where it stands, as in the plate)",
-    "a helicopter"
+    "a teal single-rotor utility helicopter",
+    "a teal single-rotor utility helicopter"
   ],
   "plate_w": 1672,
-  "open_sky": false,
+  "open_sky": true,
   "replaces": "heli",
   "how": {
-    "map": {},
-    "thumb": {},
-    "part": {}
+    "map": {
+      "main-rotor": "fly-the-helicopter",
+      "mast": "fly-the-helicopter",
+      "engine": "fly-the-helicopter",
+      "gearbox": "fly-the-helicopter",
+      "tail-shaft": "fly-the-helicopter",
+      "tail-rotor": "fly-the-helicopter",
+      "controls": "fly-the-helicopter",
+      "skids": "fly-the-helicopter",
+      "gearbox.mast-foot": "fly-the-helicopter"
+    },
+    "part": {
+      "fly-the-helicopter": "main-rotor"
+    },
+    "thumb": {
+      "fly-the-helicopter": "assets/helicopter/detail/main-rotor.webp"
+    }
   },
   "spot": {
-    "polys": [],
+    "polys": [
+      [
+        [
+          1476,
+          250
+        ],
+        [
+          1518,
+          244
+        ],
+        [
+          1500,
+          235
+        ],
+        [
+          1530,
+          243
+        ],
+        [
+          1550,
+          229
+        ],
+        [
+          1560,
+          231
+        ],
+        [
+          1546,
+          246
+        ],
+        [
+          1605,
+          249
+        ],
+        [
+          1605,
+          252
+        ],
+        [
+          1540,
+          252
+        ],
+        [
+          1578,
+          268
+        ],
+        [
+          1594,
+          251
+        ],
+        [
+          1600,
+          251
+        ],
+        [
+          1594,
+          275
+        ],
+        [
+          1599,
+          288
+        ],
+        [
+          1587,
+          287
+        ],
+        [
+          1550,
+          279
+        ],
+        [
+          1542,
+          294
+        ],
+        [
+          1502,
+          295
+        ],
+        [
+          1495,
+          279
+        ],
+        [
+          1488,
+          269
+        ]
+      ]
+    ],
     "plus": [
-      0,
-      0
+      1510,
+      239
     ],
     "axis": [
       [
-        0,
-        0
+        1500,
+        265
       ],
       [
-        1,
-        0
+        1595,
+        268
       ]
     ],
     "plateAxis": [
       [
-        0,
-        0
+        316.15,
+        554.58
       ],
       [
-        1,
-        0
+        1390.73,
+        417.55
       ]
     ]
   },
   "overlay": {
     "rect": [
-      0,
-      0,
-      1,
-      1
+      1476,
+      226,
+      135,
+      71
     ]
   }
 }

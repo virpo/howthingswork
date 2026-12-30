@@ -232,6 +232,8 @@ button { font: inherit; color: inherit; }
 .chip.round { width: 40px; padding: 0; justify-content: center; font-size: 20px; }
 .chip svg { width: 18px; height: 18px; }
 .chip.primary { background: var(--cheatline); color: #fff; border-color: transparent; }
+#play-machine { background: #9c422f; color: #fff; border-color: transparent; }
+.entering #play-machine { visibility: hidden; }
 
 /* ---------- the world ---------- */
 /* The city is one grey panorama; subjects sit in it in colour. Entering a subject fades the city to paper. */
@@ -625,6 +627,8 @@ h3.sub {
   #p-name { font-size: 30px; }
   #p-lead { font-size: 17.5px; }
   #hud { left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); justify-content: center; }
+  #play-machine { position: absolute; bottom: 101px; min-height: 44px; }
+  .in-subject:has(#play-machine:not([hidden])) #hint { display: none; }
   #hint { bottom: calc(env(safe-area-inset-bottom, 0px) + 72px); }
 }
 
@@ -905,6 +909,86 @@ h3.sub {
 .bk-ctl-ends { display: flex; justify-content: space-between; font-style: italic; color: var(--bk-soft); font-size: .92em; }
 .bk-readout, .bk-status { margin: 0; font-style: italic; min-height: 1.4em; }
 .bk-status:empty { display: none; }
+.workshop .bk-left { grid-template-rows: auto auto auto minmax(0, 1fr); align-content: start; gap: .75rem; }
+.workshop::before {
+  background: linear-gradient(90deg, transparent 56%, #5a401211 58.2%, #3c281c32 60%, #5a401211 61.8%, transparent 64%),
+              linear-gradient(90deg, #5a401214, transparent 4%, transparent 96%, #5a401214);
+}
+.workshop .bk-lower { display: block; padding: 0; }
+.workshop .bk-know { max-width: none; }
+.workshop .bk-fig { mask-image: none; }
+.workshop .bk-figwrap figcaption { margin-top: .55rem; }
+.workshop #bk-control { padding-top: .7rem; }
+.bk-work-controls { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .55rem; }
+.bk-work-controls button { -webkit-tap-highlight-color: transparent; }
+.bk-work-controls .bk-pill { min-height: 44px; margin: 0; }
+.bk-work-controls .bk-pill[data-control="reset"] { background: transparent; }
+.bk-work-controls button:focus-visible { outline: 2px solid var(--bk-red); outline-offset: 2px; }
+.bk-work-range, .bk-work-stick {
+  box-sizing: border-box;
+  min-width: 0;
+  flex: 1 1 136px;
+  display: grid;
+  gap: .1rem;
+  padding: .5rem .65rem;
+  border: 1px solid #c9bd9f;
+  border-radius: 12px;
+  background: #eae1ca;
+  color: #342d23;
+  line-height: 1.15;
+}
+.bk-work-range > input { width: 100%; height: 32px; margin: 0; accent-color: #9c422f; cursor: ew-resize; }
+.bk-work-range small { display: flex; justify-content: space-between; gap: .2rem; }
+.bk-work-stick {
+  grid-template: auto 38px 39px 38px auto / minmax(31px, 1fr) 59px minmax(31px, 1fr);
+  justify-items: center;
+  text-align: center;
+}
+.bk-work-stick > b, .bk-work-stick > small { grid-column: 1 / -1; }
+.bk-work-stick > small { grid-row: 5; margin-top: .12rem; }
+.bk-stick-pad {
+  grid-area: 2 / 2 / 5 / 3;
+  align-self: center;
+  width: 59px;
+  height: 59px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9a8b71, #bba985 62%, #827354 65%, #d2c19c 68%);
+  box-shadow: inset 0 2px 6px #67573d80;
+  cursor: grab;
+  touch-action: none;
+  z-index: 1;
+}
+.bk-stick-pad:active { cursor: grabbing; }
+.bk-stick-pad > span {
+  width: 28px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #d2835b, #9e4530 54%, #642b26);
+  border: 2px solid #702e26;
+  box-shadow: 0 3px 4px #38231688;
+  pointer-events: none;
+}
+.bk-stick-direction {
+  width: 37px;
+  height: 37px;
+  padding: 0;
+  background: #f8f2e3;
+  color: #342d23;
+  border: 1px solid #b9a886;
+  border-radius: 8px;
+  font: 700 18px/1 system-ui;
+  cursor: pointer;
+  z-index: 2;
+}
+.bk-stick-direction:active { background: #d7be92; }
+.bk-stick-direction.dir-0 { grid-area: 2 / 2; align-self: start; }
+.bk-stick-direction.dir-1 { grid-area: 3 / 1; align-self: center; }
+.bk-stick-direction.dir-2 { grid-area: 3 / 3; align-self: center; }
+.bk-stick-direction.dir-3 { grid-area: 4 / 2; align-self: end; }
+.wk-label { font: 600 24px/1 var(--font-text), Georgia, serif; fill: #44392c; }
+.wk-note { font: italic 21px/1 var(--font-text), Georgia, serif; fill: #594b3d; }
 .bk-back {
   align-self: flex-start;
   margin-top: auto;
@@ -1043,6 +1127,9 @@ h3.sub {
   #bk-title { font-size: 36px; }
   .bk-close { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); right: max(8px, env(safe-area-inset-right, 0px)); transform: none; }
   .bk-fig figcaption { font-size: 14px; }
+  .workshop .bk-left { gap: .6rem; }
+  .workshop .bk-lower { margin-block: .2rem; }
+  .workshop .bk-run.r { max-width: 53%; text-align: right; letter-spacing: .07em; }
   .bk-num { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1081,6 +1168,7 @@ h3.sub {
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5v13l11-6.5z" fill="currentColor"></path></svg>
     Take the tour
   </button>
+  <button class="chip" id="play-machine" type="button" hidden>Try it</button>
   <button class="chip round" id="zoom-out" type="button" aria-label="Zoom out">−</button>
   <button class="chip round" id="zoom-in" type="button" aria-label="Zoom in">+</button>
   <button class="chip round" id="reset" type="button" aria-label="Show the whole plane" title="Show the whole plane">

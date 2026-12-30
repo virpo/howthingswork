@@ -748,5 +748,64 @@
     }
   };
   // helpers for subjects/<id>/mechanisms.js, which add their own pages to window.MECHANISMS
-  window.MECH_KIT = { el, mirrorX, mirrorY, lerp, approach, ramp };
+  const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(v, max));
+  const workshop = st => {
+    const palette = {
+      ink: "#514338", brass: "#ddb45d", honey: "#eac47a", clay: "#b25d47", sand: "#cfaa78",
+      slate: "#777b75", glass: "#a9ced1", water: "#8ebdc9", teal: "#549293", paper: "#f8f1df"
+    };
+    const set = (node, attrs) => {
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      return node;
+    };
+    const scene = el("g", { "stroke-linejoin": "round", "stroke-linecap": "round" }, st.art);
+    const defs = el("defs", {}, scene);
+    // A soft edge and ink flecks retain the look of wash on the book's paper.
+    const wash = (id, color) => {
+      const gradient = el("linearGradient", { id: "wk-" + id, x2: "0.68", y2: "1" }, defs);
+      el("stop", { offset: 0, "stop-color": "#fff9e3" }, gradient);
+      el("stop", { offset: .36, "stop-color": color }, gradient);
+      el("stop", { offset: 1, "stop-color": color, "stop-opacity": .77 }, gradient);
+      return `url(#wk-${id})`;
+    };
+    const paper = el("radialGradient", { id: "wk-paper" }, defs);
+    el("stop", { offset: .32, "stop-color": "#f0e2bd", "stop-opacity": .75 }, paper);
+    el("stop", { offset: 1, "stop-color": "#f0e2bd", "stop-opacity": 0 }, paper);
+    el("rect", { width: st.w, height: st.h, fill: "url(#wk-paper)" }, scene);
+    const fill = Object.fromEntries(["brass", "clay", "water", "teal", "sand", "slate"].map(k => [k, wash(k, palette[k])]));
+    const g = (parent = scene, attrs = {}) => el("g", attrs, parent);
+    const line = (parent, x1, y1, x2, y2, stroke = palette.ink, width = 3, attrs = {}) =>
+      el("line", { x1, y1, x2, y2, stroke, "stroke-width": width, ...attrs }, parent);
+    const shape = (parent, d, color, attrs = {}) =>
+      el("path", { d, fill: color, stroke: palette.ink, "stroke-width": 3, ...attrs }, parent);
+    const rect = (parent, x, y, width, height, color, attrs = {}) =>
+      el("rect", { x, y, width, height, fill: color, stroke: palette.ink, "stroke-width": 3, ...attrs }, parent);
+    const circle = (parent, cx, cy, r, color, attrs = {}) =>
+      el("circle", { cx, cy, r, fill: color, stroke: palette.ink, "stroke-width": 3, ...attrs }, parent);
+    const ellipse = (parent, cx, cy, rx, ry, color, attrs = {}) =>
+      el("ellipse", { cx, cy, rx, ry, fill: color, ...attrs }, parent);
+    const label = (parent, x, y, text, attrs = {}) => {
+      const node = el("text", { x, y, class: "wk-label", ...attrs }, parent);
+      node.textContent = text;
+      return node;
+    };
+    const ground = (y, color = "#d5bb8c") => {
+      shape(scene, `M34,${y + 10} Q132,${y - 11} 257,${y} T474,${y} T720,${y} T960,${y + 8} Q930,${y + 55} 675,${y + 66} T210,${y + 66} Q70,${y + 48} 34,${y + 10}Z`, color, { stroke: "none", opacity: .57 });
+      for (let i = 0; i < 38; i++) {
+        const x = 68 + i * 23, yy = y + 13 + (i * 13 % 44);
+        line(scene, x, yy, x + 7 + i % 11, yy - (i % 3), "#846f52", 1.5, { opacity: .33 });
+      }
+    };
+    const step = spots => n => st.spot(n ? spots[n - 1] : null);
+    return { scene, set, palette, fill, g, line, shape, rect, circle, ellipse, label, ground, step };
+  };
+  const holdStick = () => {
+    let axes = [0, 0], remaining = 0;
+    return {
+      input(value, nudge = false) { axes = value; remaining = nudge ? .38 : Infinity; },
+      tick(dt) { remaining -= dt; return remaining > 0 ? axes : [0, 0]; },
+      reset() { axes = [0, 0]; remaining = 0; }
+    };
+  };
+  window.MECH_KIT = { el, mirrorX, mirrorY, lerp, approach, ramp, clamp, workshop, holdStick };
 })();
